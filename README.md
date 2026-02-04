@@ -1,32 +1,43 @@
-CMMC-Compliant ITSM Service Desk (M365/Dataverse)
-Project Overview
-This project involves the development of a professional IT Service Management (ITSM) ticketing system engineered for a cloud-only Microsoft 365 environment. The primary objective is to demonstrate a functional, production-ready application that adheres to CMMC 2.0 Level 2 and NIST 800-171 standards, specifically focusing on Access Control (AC.L2-3.1.1) and Audit Logging (AU.L2-3.3.1).
+CMMC-Compliant ITSM Ticketing & AI Compliance Engine
+Architecture: Dataverse | Power Platform | Azure AI Foundry | Copilot Studio
 
-Technical Architecture
-Backend: Dataverse (Relational Database) for granular row-level security and superior data integrity over traditional SharePoint lists.
+🚀 Project Overview
+This project delivers a high-security IT Service Management (ITSM) system designed to meet CMMC 2.0 Level 2 (Advanced) and NIST 800-171 standards. Built on a Dataverse backend, the solution provides a tamper-proof environment for managing technical support lifecycles while ensuring the strict handling of Controlled Unclassified Information (CUI).
 
-UI/UX: Power Apps Model-Driven Architecture (ITSM Ticketing Hub & Audit Log Viewer).
+🛡️ Compliance Alignment (NIST 800-171 / CMMC 2.0)
+The system is architected to satisfy core federal cybersecurity controls:
 
-Automation: Power Automate (DPA) leveraging Microsoft Dataverse triggers for real-time audit event capturing.
+AC.L2-3.1.1 (Access Control): Implemented Row-Level Security (RLS) and Role-Based Access Control (RBAC) via Dataverse Security Roles, ensuring "Least Privilege" access.
 
-Intelligence: Copilot Studio (CUI/FCI Compliance Assistant) for real-time policy guidance.
+AU.L2-3.3.1 (Audit & Accountability): A custom-engineered automated auditing engine captures every ticket modification, linking an immutable "Actor" and "Timestamp" to every state change.
 
-Key Compliance Features
-Audit Engine: Custom automated logging that captures "Who, What, and When" for every record modification, satisfying AU.L2-3.3.1.
+Data Handling: Integrated automated tagging for CUI/FCI to trigger specific administrative and technical safeguards.
 
-Data Handling: Integrated Contains CUI/FCI toggles to trigger secondary handling workflows and sensitivity labels.
+🏗️ Technical Architecture
+1. Data Layer (Dataverse)
+Primary Tables: Custom IT Support Tickets and Audit Log tables leveraging complex Lookups and OData naming conventions.
 
-Least Privilege: Strict RBAC separation between standard users and Audit/Compliance officers.
+Integrity: Hardened schema utilizing system-managed timestamps and unique GUID tracking for all entities.
 
-Current Status & Roadmap
-[x] Phase 1: Dataverse Schema Design & Table Deployment.
+2. Application Layer (Model-Driven Apps)
+ITSM Ticketing Hub: A data-first interface for technicians and end-users to manage the support lifecycle.
 
-[x] Phase 2: Model-Driven App Composition and UI Hardening.
+Audit Log Viewer: A restricted administrative portal providing a read-only, forensic view of system modifications for compliance officers.
 
-[x] Phase 3: Automated Audit Logging Engine (Logic Verification).
+3. Automation Layer (Power Automate)
+Engine: A high-performance cloud flow triggered by Dataverse modifications.
 
-[ ] Phase 4: User Identity Resolution (Mapping GUIDs to Display Names).
+Identity Resolution: Implemented OData lookups to resolve User GUIDs into human-readable identity metadata for audit logging.
 
-[ ] Phase 5: AI Knowledge Base Training (Copilot Studio Integration).
+Security: Bypassed AI-generated naming conflicts through manual Connection Reference provisioning (meeting ARM regex standards).
 
-[ ] Phase 6: Production Deployment & Security Role Validation.
+4. Intelligence Layer (Copilot Studio)
+CUI Compliance Assistant: An agentic AI workflow trained on ticket data to assist in the identification and classification of sensitive data.
+
+Integration: Designed for cross-platform deployment within Microsoft Teams to provide real-time compliance guidance to the workforce.
+
+🛠️ Deployment & Portability
+The entire system is packaged as a Dataverse Solution, enabling seamless ALM (Application Lifecycle Management) and environment-to-environment migration while maintaining security references.
+
+🕒 Future Development Note
+The system is designed for modular expansion, including upcoming integrations with Azure M365 Defender for automated vulnerability-to-ticket conversion and Power BI for real-time compliance scoring dashboards.
